@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locket Gold Tết</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-dark@4/dark.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Tet Theme Palette - Premium & Festive */
+            --primary-gradient: linear-gradient(135deg, #FFD700 0%, #FDB931 50%, #FFD700 100%);
+            /* Gold Shine */
+            --bg-color: #800000;
+            /* Maroon */
+            --card-bg: rgba(160, 0, 0, 0.85);
+            /* Deep Red Card */
+            --text-color: #FFF8E1;
+            /* Cornsilk */
+            --text-secondary: #FFD700;
+            /* Gold text */
+            --input-bg: rgba(255, 255, 255, 0.9);
+            --border-color: #FFD700;
+            --glass-border: 2px solid #FFD700;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 50%, #b30000 0%, #4a0000 100%);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Falling Petals Animation */
+        .petal {
+            position: absolute;
+            top: -10px;
+            background-color: #FFC0CB;
+            /* Pink (Peach Blossom) */
+            width: 15px;
+            height: 15px;
+            border-radius: 15px 0;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            z-index: 0;
+            box-shadow: 0 0 5px rgba(255, 192, 203, 0.5);
+        }
+
+        .petal:nth-child(even) {
+            background-color: #FFFF00;
+            /* Bright Yellow (Apricot Blossom) */
+            box-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            z-index: 2;
+            /* Above petals */
+        }
+
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 4px double #FFD700;
+            /* Double Gold Border */
+            box-shadow:
+                0 0 20px rgba(255, 215, 0, 0.2),
+                0 30px 60px -15px rgba(0, 0, 0, 0.8);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative "Li Xi" pattern overlay */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: repeating-linear-gradient(45deg,
+                    #FFD700,
+                    #FFD700 10px,
+                    transparent 10px,
+                    transparent 20px);
+            opacity: 0.3;
+        }
+
+        /* Festive Corner Decorations (CSS Shapes) */
+        .corner-decoration {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 4px solid #FFD700;
+            z-index: 0;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .top-left {
+            top: 10px;
+            left: 10px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 10px 0 0 0;
+        }
+
+        .top-right {
+            top: 10px;
+            right: 10px;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 10px 0 0;
+        }
+
+        .bottom-left {
+            bottom: 10px;
+            left: 10px;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 10px;
+        }
+
+        .bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 10px 0;
+        }
+
+
+        h1 {
+            background: var(--primary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        p.subtitle {
+            color: #FFD700;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            /* More transparent for clear panel effect */
+            border: 2px solid #FFD700;
+            /* Brighter gold border */
+            border-radius: 12px;
+            color: #FFF8E1;
+            /* Text color for input */
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            font-family: 'Outfit', sans-serif;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            transform: scale(1.02);
+            background-color: rgba(255, 255, 255, 0.2);
+            /* Slightly more opaque on focus */
+        }
+
+        input[type="text"]::placeholder {
+            color: #FFD700;
+            /* Gold placeholder */
+            font-weight: 400;
+            opacity: 0.7;
+        }
+
+        button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(to bottom, #FFD700, #FFA500);
+            color: #800000;
+            border: 2px solid #FFF8E1;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+            background: linear-gradient(to bottom, #FFE066, #FFB732);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Instructions Card */
+        .instructions {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid #FFD700;
+            text-align: left;
+            font-size: 1rem;
+            color: #eee;
+            position: relative;
+        }
+
+        /* Ribbon header for cards */
+        .card-header-ribbon {
+            background: var(--primary-gradient);
+            color: #800000;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .instructions h3 {
+            color: #FFD700;
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions ol {
+            padding-left: 1.5rem;
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 0.8rem;
+        }
+
+        .instructions strong {
+            color: #FFD700;
+        }
+
+        /* Note Card */
+        .note {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px dashed #FFD700;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            color: #FFF8E1;
+            margin-top: 0px;
+        }
+
+        .note h3 {
+            color: #FFD700;
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note ul {
+            padding-left: 1.5rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .note li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 2rem;
+            color: #FFD700;
+            font-size: 0.95rem;
+            text-align: center;
+            width: 100%;
+            z-index: 2;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            transition: opacity 0.2s;
+            font-weight: 700;
+            border-bottom: 1px dotted #fff;
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+            text-decoration: none;
+            color: #FFD700;
+            border-bottom: 1px solid #FFD700;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            width: 24px;
+            height: 24px;
+            border: 4px solid rgba(128, 0, 0, 0.2);
+            border-radius: 50%;
+            border-top-color: #800000;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Customize SweetAlert2 to match glassmorphism */
+        div:where(.swal2-container) div:where(.swal2-popup) {
+            background: linear-gradient(135deg, #800000, #500000) !important;
+            backdrop-filter: blur(12px) !important;
+            -webkit-backdrop-filter: blur(12px) !important;
+            border: 2px solid #FFD700 !important;
+            border-radius: 20px !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
+        }
+
+        div:where(.swal2-container) h2:where(.swal2-title) {
+            color: #FFD700 !important;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        div:where(.swal2-container) .swal2-html-container {
+            font-family: 'Outfit', sans-serif !important;
+            color: #FFF8E1 !important;
+        }
+
+        /* User Info Card Styles */
+        .swal2-html-container .user-info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .swal2-html-container .user-info-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .swal2-html-container .user-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #FFD700;
+        }
+
+        .swal2-html-container .user-details {
+            flex: 1;
+        }
+
+        .swal2-html-container .user-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .swal2-html-container .user-username {
+            font-size: 0.9rem;
+            color: #ffebd7;
+        }
+
+        .swal2-html-container .user-uid {
+            font-size: 0.8rem;
+            color: #bbb;
+            margin-top: 0.5rem;
+            word-break: break-all;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Custom Buttons for Swal */
+        .glass-confirm-btn {
+            background: linear-gradient(to bottom, #FFD700, #FFA500) !important;
+            color: #800000 !important;
+            font-weight: 800 !important;
+            border-radius: 0.75rem !important;
+            padding: 12px 24px !important;
+            border: 1px solid #fff !important;
+            box-shadow: none !important;
+            font-family: 'Outfit', sans-serif !important;
+        }
+
+        .glass-cancel-btn {
+            background: rgba(0, 0, 0, 0.3) !important;
+            color: #fff !important;
+            border-radius: 0.75rem !important;
+            padding: 12px 24px !important;
+            border: 1px solid #aaa !important;
+            font-family: 'Outfit', sans-serif !important;
+            margin-top: 12px !important;
+        }
+
+        /* Queue Status Styles */
+        .queue-status-container {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .queue-position {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 1rem 0;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .queue-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+            gap: 1rem;
+        }
+
+        .queue-stat {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .queue-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .queue-stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .queue-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .queue-progress-bar {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            animation: shimmer 2s infinite;
+        }
+
+        .queue-status-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <!-- Decorative Corners -->
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <h1>Locket Gold Tết</h1>
+            <p class="subtitle">Mở khóa tính năng VIP đón Tết</p>
+
+            <div class="form-group">
+                <label for="username">Tên người dùng Locket</label>
+                <input type="text" id="username" placeholder="Nhập tên người dùng của bạn..." required
+                    autocomplete="off">
+            </div>
+
+            <button id="submitBtn" onclick="checkUserInfo()">
+                <span class="btn-text">Kiểm Tra Ngay</span>
+                <div class="loader" id="loader"></div>
+            </button>
+        </div>
+
+        <div class="instructions">
+            <div class="card-header-ribbon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align: text-bottom; margin-right: 5px">
+                    <path
+                        d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                    </path>
+                </svg>
+                Hướng dẫn sử dụng
+            </div>
+            <ol>
+                <li>Mở ứng dụng Locket, vào Cài đặt để lấy <strong>Tên người dùng</strong>.</li>
+                <li>Nhập tên người dùng vào ô bên trên và bấm nút <strong>Kiểm Tra</strong>.</li>
+                <li>Xác nhận đúng thông tin tài khoản của bạn.</li>
+                <li>Hệ thống sẽ tự động kích hoạt gói Gold.</li>
+                <li><strong>Quan trọng:</strong> Tải và cài đặt cấu hình chặn thu hồi bên dưới để dùng vĩnh viễn.</li>
+                <li>Khởi động lại Locket để tận hưởng!</li>
+                <li>Chúc bạn năm mới an khang thịnh vượng! 🧧</li>
+            </ol>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="/static/locket.mobileconfig" class="download-btn" target="_blank" style="
+                    display: inline-block;
+                    background: rgba(255, 255, 255, 0.15);
+                    color: #FFD700;
+                    padding: 1rem 1.5rem;
+                    border-radius: 12px;
+                    text-decoration: none;
+                    font-weight: 700;
+                    border: 2px solid #FFD700;
+                    transition: all 0.3s ease;
+                ">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="vertical-align: middle; margin-right: 8px;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Tải Cấu Hình Chặn Thu Hồi
+                </a>
+            </div>
+        </div>
+
+        <div class="note">
+            <div class="card-header-ribbon"
+                style="background: transparent; color: #FFD700; border: 1px solid #FFD700; box-shadow: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align: text-bottom; margin-right: 5px">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Lưu ý quan trọng
+            </div>
+            <ul>
+                <li>Locket Gold có hiệu lực cho đến khi bạn <strong>đăng xuất</strong> ứng dụng.</li>
+                <li>Dự án phục vụ mục đích <strong>học tập & nghiên cứu</strong>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        Ủng hộ web phim của tớ nha ❤️ <a href="phimm.luonghiii.id.vn" target="_blank">Nhấn vào đâyyy</a>
+        <br>
+        Created by <a href="t.me/luonghiii1" target="_blank">XiangYe</a>
+    </footer>
+
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Create falling petals
+        function createPetals() {
+            const petalCount = 40;
+            const body = document.body;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                petal.style.animationDelay = Math.random() * 5 + 's';
+                body.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        // Existing code
+        let currentUserData = null;
+
+        const swalGlassParams = {
+            background: 'transparent', // Handled by CSS
+            customClass: {
+                popup: 'glass-popup',
+                confirmButton: 'glass-confirm-btn',
+                cancelButton: 'glass-cancel-btn'
+            },
+            buttonsStyling: false
+        };
+
+        async function checkUserInfo() {
+            const usernameInput = document.getElementById('username');
+            const username = usernameInput.value.trim();
+            const btn = document.getElementById('submitBtn');
+            const loader = document.getElementById('loader');
+            const btnText = document.querySelector('.btn-text');
+
+            if (!username) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Thiếu thông tin',
+                    text: 'Vui lòng nhập Tên người dùng Locket!',
+                    ...swalGlassParams,
+                    confirmButtonText: 'Đã hiểu'
+                });
+                return;
+            }
+
+            // Loading state
+            btn.disabled = true;
+            loader.style.display = 'block';
+            btnText.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/get-user-info', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username: username }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    currentUserData = data.data;
+                    showUserInfoConfirmation(data.data);
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Không tìm thấy',
+                        text: data.msg || "Không tìm thấy người dùng này, vui lòng kiểm tra lại.",
+                        ...swalGlassParams,
+                        confirmButtonColor: undefined, // Override if needed or rely on class
+                        confirmButtonText: 'Đóng'
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng.',
+                    ...swalGlassParams,
+                    confirmButtonText: 'Đóng'
+                });
+            } finally {
+                // Reset state
+                btn.disabled = false;
+                loader.style.display = 'none';
+                btnText.style.display = 'inline-block';
+            }
+        }
+
+        function showUserInfoConfirmation(userData) {
+            const fullName = `${userData.first_name || ''} ${userData.last_name || ''}`.trim() || 'Không tên';
+            const avatarUrl = userData.profile_picture_url || 'https://play-lh.googleusercontent.com/eRZLg00mAQGayCrFjDBklPIpW3qFHcmUs8PUQA4z7hVe-cDKMcRqecVHONAIexJGJZM';
+
+            Swal.fire({
+                title: 'Thông tin tài khoản',
+                html: `
+                <div class="user-info-card">
+                    <div class="user-info-header">
+                        <img src="${avatarUrl}" alt="Ảnh đại diện" class="user-avatar" onerror="this.src='https://play-lh.googleusercontent.com/eRZLg00mAQGayCrFjDBklPIpW3qFHcmUs8PUQA4z7hVe-cDKMcRqecVHONAIexJGJZM'">
+                        <div class="user-details">
+                            <div class="user-name">${fullName}</div>
+                            <div class="user-username">@${userData.username}</div>
+                        </div>
+                    </div>
+                    <div class="user-uid">UID: ${userData.uid}</div>
+                </div>
+                <p style="margin-top: 1rem; color: #ffebd7; font-size: 0.95rem;">
+                    Bạn có muốn kích hoạt Gold cho tài khoản này?
+                </p>
+            `,
+                ...swalGlassParams,
+                showCancelButton: true,
+                confirmButtonText: 'Kích Hoạt Ngay',
+                cancelButtonText: 'Hủy Bỏ'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    restorePurchase(userData.username);
+                }
+            });
+        }
+
+        async function restorePurchase(username) {
+            try {
+                // Join queue
+                const response = await fetch('/api/restore', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username: username }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Show queue status and start polling
+                    showQueueStatus(data.client_id, username);
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi',
+                        text: data.msg || "Không thể tham gia hàng chờ",
+                        ...swalGlassParams,
+                        confirmButtonText: 'Đóng'
+                    });
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Lỗi kết nối',
+                    text: 'Không thể kết nối máy chủ.',
+                    ...swalGlassParams,
+                    confirmButtonText: 'Đóng'
+                });
+            }
+        }
+
+        let pollInterval = null;
+        let countdownInterval = null;
+        let currentEstimatedTime = 0;
+
+        function showQueueStatus(clientId, username) {
+            // Show initial queue modal
+            Swal.fire({
+                title: 'Đang xử lý...',
+                html: `
+                    <div class="queue-status-container">
+                        <div class="queue-status-text">Đang tham gia hàng chờ...</div>
+                        <div class="queue-position" id="queuePosition">-</div>
+                        <div class="queue-progress">
+                            <div class="queue-progress-bar" id="queueProgressBar" style="width: 0%"></div>
+                        </div>
+                        <div class="queue-info">
+                            <div class="queue-stat">
+                                <div class="queue-stat-label">Đang chờ</div>
+                                <div class="queue-stat-value" id="queueTotal">-</div>
+                            </div>
+                            <div class="queue-stat">
+                                <div class="queue-stat-label">Thời gian</div>
+                                <div class="queue-stat-value" id="queueTime">-</div>
+                            </div>
+                        </div>
+                        <div class="queue-status-text" id="queueStatusText">Vui lòng chờ giây lát...</div>
+                    </div>
+                `,
+                ...swalGlassParams,
+                showConfirmButton: false,
+                showCancelButton: false,
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+            });
+
+            // Start polling
+            pollQueueStatus(clientId, username);
+        }
+
+        async function pollQueueStatus(clientId, username) {
+            try {
+                const response = await fetch('/api/queue/status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ client_id: clientId }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    updateQueueUI(data, username);
+
+                    // Check if completed or error
+                    if (data.status === 'completed') {
+                        clearInterval(pollInterval);
+                        clearInterval(countdownInterval);
+                        showCompletedStatus(data);
+                    } else if (data.status === 'error') {
+                        clearInterval(pollInterval);
+                        clearInterval(countdownInterval);
+                        showErrorStatus(data);
+                    } else {
+                        // Continue polling
+                        pollInterval = setTimeout(() => pollQueueStatus(clientId, username), 1000);
+                    }
+                } else {
+                    clearInterval(pollInterval);
+                    clearInterval(countdownInterval);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi',
+                        text: data.msg || 'Không thể lấy trạng thái hàng chờ',
+                        ...swalGlassParams,
+                        confirmButtonText: 'Đóng'
+                    });
+                }
+            } catch (error) {
+                console.error('Polling error:', error);
+                clearInterval(pollInterval);
+                clearInterval(countdownInterval);
+                // Retry after 2 seconds
+                pollInterval = setTimeout(() => pollQueueStatus(clientId, username), 2000);
+            }
+        }
+
+        function updateQueueUI(data, username) {
+            const positionEl = document.getElementById('queuePosition');
+            const totalEl = document.getElementById('queueTotal');
+            const timeEl = document.getElementById('queueTime');
+            const statusEl = document.getElementById('queueStatusText');
+            const progressBar = document.getElementById('queueProgressBar');
+
+            if (positionEl && totalEl && timeEl && statusEl && progressBar) {
+                // Update position
+                if (data.status === 'processing') {
+                    positionEl.textContent = 'Đang chạy';
+                    statusEl.textContent = `Đang kích hoạt cho ${username}...`;
+                    progressBar.style.width = '90%';
+                } else if (data.position === 0) {
+                    positionEl.textContent = 'Sắp xong';
+                    statusEl.textContent = 'Tới lượt bạn rồi!';
+                    progressBar.style.width = '80%';
+                } else {
+                    positionEl.textContent = `#${data.position}`;
+                    statusEl.textContent = `Vị trí ${data.position} trên ${data.total_queue}`;
+
+                    // Calculate progress (inverse of position)
+                    const progress = data.total_queue > 0 ?
+                        Math.max(10, (1 - (data.position / (data.total_queue + 1))) * 70) : 10;
+                    progressBar.style.width = `${progress}%`;
+                }
+
+                // Update total
+                totalEl.textContent = data.total_queue;
+
+                // Update time and start countdown
+                currentEstimatedTime = data.estimated_time;
+                updateTimeDisplay();
+
+                // Clear existing countdown and start new one
+                clearInterval(countdownInterval);
+                if (currentEstimatedTime > 0) {
+                    countdownInterval = setInterval(() => {
+                        if (currentEstimatedTime > 0) {
+                            currentEstimatedTime--;
+                            updateTimeDisplay();
+                        }
+                    }, 1000);
+                }
+            }
+        }
+
+        function updateTimeDisplay() {
+            const timeEl = document.getElementById('queueTime');
+            if (timeEl) {
+                if (currentEstimatedTime === 0) {
+                    timeEl.textContent = 'Soon';
+                } else if (currentEstimatedTime < 60) {
+                    timeEl.textContent = `${currentEstimatedTime}s`;
+                } else {
+                    const minutes = Math.floor(currentEstimatedTime / 60);
+                    const seconds = currentEstimatedTime % 60;
+                    timeEl.textContent = `${minutes}m ${seconds}s`;
+                }
+            }
+        }
+
+        function showCompletedStatus(data) {
+            if (data.result && data.result.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: data.result.msg,
+                    ...swalGlassParams,
+                    confirmButtonText: 'Cool!'
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Failed',
+                    text: 'Request completed but failed',
+                    ...swalGlassParams,
+                    confirmButtonText: 'Close'
+                });
+            }
+        }
+
+        function showErrorStatus(data) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: data.error || 'An error occurred while processing your request',
+                ...swalGlassParams,
+                confirmButtonText: 'Close'
+            });
+        }
+
+        // Allow pressing Enter to submit
+        document.getElementById("username").addEventListener("keyup", function (event) {
+            if (event.keyCode === 13) {
+                event.preventDefault();
+                document.getElementById("submitBtn").click();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
